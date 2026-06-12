@@ -1,0 +1,73 @@
+package dev.gabryel.chatpersona.user.domain;
+
+import java.util.UUID;
+
+public class User {
+    private UUID id;
+    private String name;
+    private String email;
+    private String passwordHash;
+    private UserRole role;
+
+    public void changeName(String newName) {
+        if (name.isBlank() || name.length() < 3) {
+            throw new IllegalArgumentException("Name must be larger the 3 letters");
+        }
+        this.name = newName;
+    }
+
+    public void changeEmail(String newEmail) {
+        if (newEmail.isBlank())
+            throw new IllegalArgumentException("Email cannot be blank");
+        String[] emailSplit = newEmail.split("@");
+        if (emailSplit[0].length() < 5) {
+            throw new IllegalArgumentException("Email must be larger the 5 letters");
+        }
+        this.email = newEmail;
+    }
+
+    public void changePassword(String newPasswordHash) {
+        this.passwordHash = newPasswordHash;
+    }
+
+    public static void verifyPassword(String rawPassword) {
+        if (rawPassword.isBlank() || rawPassword.length() < 8) {
+            throw new IllegalArgumentException("Password must be larger the 8 letters");
+        }
+    }
+
+    public void toPromote(User user) {
+        user.role = UserRole.ADMIN;
+    }
+
+    public User() {
+    }
+
+    public User(UUID id, String name, String email, String passwordHash) {
+        this.id = id;
+        changeName(name);
+        changeEmail(email);
+        this.passwordHash = passwordHash;
+        this.role = UserRole.USER;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+}
