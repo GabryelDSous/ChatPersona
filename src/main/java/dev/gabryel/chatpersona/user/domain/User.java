@@ -40,11 +40,7 @@ public class User {
         user.role = UserRole.ADMIN;
     }
 
-    public User() {
-    }
-
-    public User(UUID id, String name, String email, String passwordHash) {
-        this.id = id;
+    public User(String name, String email, String passwordHash) {
         changeName(name);
         changeEmail(email);
         this.passwordHash = passwordHash;

@@ -1,4 +1,7 @@
-package dev.gabryel.chatpersona.user.domain;
+package dev.gabryel.chatpersona.user.domain.repository;
+
+import dev.gabryel.chatpersona.user.domain.UserRole;
+import dev.gabryel.chatpersona.user.domain.entity.User;
 
 import java.util.List;
 import java.util.Optional;
