@@ -8,6 +8,8 @@ import dev.gabryel.chatpersona.user.domain.User;
 import dev.gabryel.chatpersona.user.domain.UserRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 public class RegisterUserUseCase {
     private final UserRepository userRepository;
@@ -23,16 +25,21 @@ public class RegisterUserUseCase {
                 .ifPresent(user ->{
                     throw new EmailAlreadyExists();
                 });
+
         User.verifyPassword(request.password());
         String hashedPassword = passwordHash.hash(request.password());
+
         User user = new User(
+                UUID.randomUUID(),
                 request.name(),
                 request.email(),
                 hashedPassword
         );
+
+        User userSaved = userRepository.save(user);
         return new RegisterUserResponse(
-                user.getId(), user.getName(), user.getName(),
-                user.getRole()
+                userSaved.getId(), userSaved.getName(), userSaved.getName(),
+                userSaved.getRole()
         );
     }
 }
