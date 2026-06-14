@@ -1,0 +1,41 @@
+package dev.gabryel.chatpersona.shared.api.exception;
+
+import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExists;
+import dev.gabryel.chatpersona.user.application.exception.InvalidCredentialsException;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorMessage> handleEmailNotFoundException(InvalidCredentialsException ex,
+                                                                     HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.UNAUTHORIZED.value(),
+                "UNAUTHORIZED",
+                ex.getMessage(),
+                request.getPathInfo()
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+    }
+
+    @ExceptionHandler(EmailAlreadyExists.class)
+    public ResponseEntity<ErrorMessage> handleEmailAlreadyExistsException(EmailAlreadyExists ex,
+                                                                          HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                "CONFLICT",
+                ex.getMessage(),
+                request.getPathInfo()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+}
