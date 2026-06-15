@@ -1,0 +1,7 @@
+CREATE TABLE tb_users(
+    id UUID PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(180) NOT NULL UNIQUE,
+    password_hashed VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL
+);
