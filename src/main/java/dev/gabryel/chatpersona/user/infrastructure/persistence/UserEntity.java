@@ -2,12 +2,17 @@ package dev.gabryel.chatpersona.user.infrastructure.persistence;
 
 import dev.gabryel.chatpersona.user.domain.UserRole;
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
 @Table(name = "tb_users")
-public class UserEntity {
+public class UserEntity implements UserDetails {
     @Id
     private UUID id;
 
@@ -53,5 +58,20 @@ public class UserEntity {
 
     public UserRole getRole() {
         return role;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role));
+    }
+
+    @Override
+    public String getPassword() {
+        return passwordHash;
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
     }
 }
