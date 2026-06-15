@@ -18,7 +18,7 @@ public class User {
     }
 
     public void changeName(String newName) {
-        if (name.isBlank() || name.length() < 3) {
+        if (newName.isBlank() || newName.length() < 3) {
             throw new IllegalArgumentException("Name must be larger the 3 letters");
         }
         this.name = newName;
