@@ -6,6 +6,7 @@ import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExists;
 import dev.gabryel.chatpersona.user.application.security.PasswordHash;
 import dev.gabryel.chatpersona.user.domain.User;
 import dev.gabryel.chatpersona.user.domain.UserRepository;
+import dev.gabryel.chatpersona.user.domain.UserRole;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -33,12 +34,13 @@ public class RegisterUserUseCase {
                 UUID.randomUUID(),
                 request.name(),
                 request.email(),
-                hashedPassword
+                hashedPassword,
+                UserRole.USER
         );
 
         User userSaved = userRepository.save(user);
         return new RegisterUserResponse(
-                userSaved.getId(), userSaved.getName(), userSaved.getName(),
+                userSaved.getId(), userSaved.getName(), userSaved.getEmail(),
                 userSaved.getRole()
         );
     }
