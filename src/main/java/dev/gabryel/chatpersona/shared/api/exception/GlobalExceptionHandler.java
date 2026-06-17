@@ -1,5 +1,6 @@
 package dev.gabryel.chatpersona.shared.api.exception;
 
+import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundException;
 import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExists;
 import dev.gabryel.chatpersona.user.application.exception.InvalidCredentialsException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,6 +13,19 @@ import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(AuthUserNotFoundException.class)
+    public ResponseEntity<ErrorMessage> handleAuthUserNotFoundException(AuthUserNotFoundException ex,
+                                                                        HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                "NOT FOUND",
+                ex.getMessage(),
+                request.getPathInfo()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
 
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ErrorMessage> handleEmailNotFoundException(InvalidCredentialsException ex,
