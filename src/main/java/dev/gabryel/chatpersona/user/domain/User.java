@@ -9,12 +9,12 @@ public class User {
     private String passwordHash;
     private UserRole role;
 
-    public User(UUID id, String name, String email, String passwordHash) {
+    public User(UUID id, String name, String email, String passwordHash, UserRole role) {
         this.id = id;
         changeName(name);
         changeEmail(email);
         changePassword(passwordHash);
-        this.role = UserRole.USER;
+        this.role = role;
     }
 
     public void changeName(String newName) {
@@ -44,8 +44,8 @@ public class User {
         }
     }
 
-    public void toPromote(User user) {
-        user.role = UserRole.ADMIN;
+    public void toPromote() {
+        this.role = UserRole.ADMIN;
     }
 
     public UUID getId() {
