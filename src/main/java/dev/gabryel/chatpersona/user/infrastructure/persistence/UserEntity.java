@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "tb_users")
-public class UserEntity implements UserDetails {
+public class UserEntity {
     @Id
     private UUID id;
 
@@ -58,20 +58,5 @@ public class UserEntity implements UserDetails {
 
     public UserRole getRole() {
         return role;
-    }
-
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_" + role));
-    }
-
-    @Override
-    public String getPassword() {
-        return passwordHash;
-    }
-
-    @Override
-    public String getUsername() {
-        return email;
     }
 }
