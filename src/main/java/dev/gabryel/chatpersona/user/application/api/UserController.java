@@ -15,13 +15,15 @@ public class UserController {
     private final GetCurrentUserUseCase getCurrentUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
     private final UpdatePasswordUseCase updatePasswordUseCase;
+    private final UpdateNameAndEmailUseCase updateNameAndEmailUseCase;
 
-    public UserController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GetCurrentUserUseCase getCurrentUserUseCase, DeleteUserUseCase deleteUserUseCase, UpdatePasswordUseCase updatePasswordUseCase) {
+    public UserController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GetCurrentUserUseCase getCurrentUserUseCase, DeleteUserUseCase deleteUserUseCase, UpdatePasswordUseCase updatePasswordUseCase, UpdateNameAndEmailUseCase updateNameAndEmailUseCase) {
         this.registerUserUseCase = registerUserUseCase;
         this.loginUserUseCase = loginUserUseCase;
         this.getCurrentUserUseCase = getCurrentUserUseCase;
         this.deleteUserUseCase = deleteUserUseCase;
         this.updatePasswordUseCase = updatePasswordUseCase;
+        this.updateNameAndEmailUseCase = updateNameAndEmailUseCase;
     }
 
     @PostMapping("/register")
@@ -47,6 +49,13 @@ public class UserController {
                                            @RequestBody UpdatePasswordRequest request) {
         updatePasswordUseCase.execute(authUser, request);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/name-email")
+    public ResponseEntity<UpdateNameAndEmailResponse> updateNameAndEmail(@AuthenticationPrincipal AuthUser authUser,
+                                                                         @RequestBody UpdateNameAndEmailRequest request) {
+        UpdateNameAndEmailResponse response = updateNameAndEmailUseCase.execute(authUser, request);
+        return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/me")
