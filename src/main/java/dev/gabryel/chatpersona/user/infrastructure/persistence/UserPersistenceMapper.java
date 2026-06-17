@@ -8,7 +8,8 @@ public class UserPersistenceMapper {
                 entity.getId(),
                 entity.getName(),
                 entity.getEmail(),
-                entity.getPasswordHash()
+                entity.getPasswordHash(),
+                entity.getRole()
         );
     }
 
