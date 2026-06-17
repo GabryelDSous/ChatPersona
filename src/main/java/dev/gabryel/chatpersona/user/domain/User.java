@@ -14,7 +14,7 @@ public class User {
         changeName(name);
         changeEmail(email);
         changePassword(passwordHash);
-        this.role = role;
+        changeRole(role);
     }
 
     public void changeName(String newName) {
@@ -38,14 +38,21 @@ public class User {
         this.passwordHash = newPasswordHash;
     }
 
-    public static void verifyPassword(String rawPassword) {
-        if (rawPassword.isBlank() || rawPassword.length() < 8) {
+    public static void verifyPassword(String password) {
+        if (password.isBlank() || password.length() < 8) {
             throw new IllegalArgumentException("Password must be larger the 8 letters");
         }
     }
 
+    private void changeRole(UserRole role) {
+        if (role == null) {
+            throw new IllegalArgumentException("Role must not be null");
+        }
+        this.role = role;
+    }
+
     public void toPromote() {
-        this.role = UserRole.ADMIN;
+        changeRole(UserRole.ADMIN);
     }
 
     public UUID getId() {
