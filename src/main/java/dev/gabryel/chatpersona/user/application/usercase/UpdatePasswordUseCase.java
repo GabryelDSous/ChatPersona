@@ -7,7 +7,6 @@ import dev.gabryel.chatpersona.user.application.security.AuthUser;
 import dev.gabryel.chatpersona.user.application.security.PasswordHash;
 import dev.gabryel.chatpersona.user.domain.User;
 import dev.gabryel.chatpersona.user.domain.UserRepository;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Component;
 
 @Component

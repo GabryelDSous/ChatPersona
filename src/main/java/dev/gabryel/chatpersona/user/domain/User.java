@@ -18,14 +18,14 @@ public class User {
     }
 
     public void changeName(String newName) {
-        if (newName.isBlank() || newName.length() < 3) {
+        if (newName == null || newName.isBlank() || newName.length() < 3) {
             throw new IllegalArgumentException("Name must be larger the 3 letters");
         }
         this.name = newName;
     }
 
     public void changeEmail(String newEmail) {
-        if (newEmail.isBlank())
+        if ( newEmail == null || newEmail.isBlank())
             throw new IllegalArgumentException("Email cannot be blank");
         String[] emailSplit = newEmail.split("@");
         if (emailSplit[0].length() < 5 || emailSplit[1].length() < 4) {
