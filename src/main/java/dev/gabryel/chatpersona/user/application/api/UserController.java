@@ -14,10 +14,10 @@ public class UserController {
     private final LoginUserUseCase loginUserUseCase;
     private final GetCurrentUserUseCase getCurrentUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
-    private final UpdatePasswordUseCase updatePasswordUseCase;
-    private final UpdateNameAndEmailUseCase updateNameAndEmailUseCase;
+    private final UpdateCurrentUserPasswordUseCase updatePasswordUseCase;
+    private final UpdateCurrentUserProfileUseCase updateNameAndEmailUseCase;
 
-    public UserController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GetCurrentUserUseCase getCurrentUserUseCase, DeleteUserUseCase deleteUserUseCase, UpdatePasswordUseCase updatePasswordUseCase, UpdateNameAndEmailUseCase updateNameAndEmailUseCase) {
+    public UserController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GetCurrentUserUseCase getCurrentUserUseCase, DeleteUserUseCase deleteUserUseCase, UpdateCurrentUserPasswordUseCase updatePasswordUseCase, UpdateCurrentUserProfileUseCase updateNameAndEmailUseCase) {
         this.registerUserUseCase = registerUserUseCase;
         this.loginUserUseCase = loginUserUseCase;
         this.getCurrentUserUseCase = getCurrentUserUseCase;
