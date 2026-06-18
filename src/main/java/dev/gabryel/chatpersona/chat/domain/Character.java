@@ -47,6 +47,10 @@ public class Character {
         return id;
     }
 
+    public UUID getCreatorId() {
+        return creatorId;
+    }
+
     public String getName() {
         return name;
     }
