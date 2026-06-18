@@ -1,4 +1,4 @@
-package dev.gabryel.chatpersona.chat.application.dto;
+package dev.gabryel.chatpersona.character.application.dto;
 
 import java.util.UUID;
 

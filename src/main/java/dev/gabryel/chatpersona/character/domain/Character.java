@@ -1,4 +1,4 @@
-package dev.gabryel.chatpersona.chat.domain;
+package dev.gabryel.chatpersona.character.domain;
 
 import java.util.UUID;
 

@@ -1,11 +1,10 @@
-package dev.gabryel.chatpersona.chat.application.usecase;
+package dev.gabryel.chatpersona.character.application.usecase;
 
-import dev.gabryel.chatpersona.chat.application.dto.CreateCharacterRequest;
-import dev.gabryel.chatpersona.chat.application.dto.CreateCharacterResponse;
-import dev.gabryel.chatpersona.chat.domain.Character;
-import dev.gabryel.chatpersona.chat.domain.CharacterRepository;
+import dev.gabryel.chatpersona.character.application.dto.CreateCharacterRequest;
+import dev.gabryel.chatpersona.character.application.dto.CreateCharacterResponse;
+import dev.gabryel.chatpersona.character.domain.Character;
+import dev.gabryel.chatpersona.character.domain.CharacterRepository;
 import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundException;
-import dev.gabryel.chatpersona.user.application.security.AuthUser;
 import dev.gabryel.chatpersona.user.domain.User;
 import dev.gabryel.chatpersona.user.domain.UserRepository;
 import org.springframework.stereotype.Component;
