@@ -1,7 +1,7 @@
 package dev.gabryel.chatpersona.shared.api.exception;
 
 import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundException;
-import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExists;
+import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExistsException;
 import dev.gabryel.chatpersona.user.application.exception.InvalidCredentialsException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -40,8 +40,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
     }
 
-    @ExceptionHandler(EmailAlreadyExists.class)
-    public ResponseEntity<ErrorMessage> handleEmailAlreadyExistsException(EmailAlreadyExists ex,
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<ErrorMessage> handleEmailAlreadyExistsException(EmailAlreadyExistsException ex,
                                                                           HttpServletRequest request) {
         ErrorMessage error = new ErrorMessage(
                 LocalDateTime.now(),
