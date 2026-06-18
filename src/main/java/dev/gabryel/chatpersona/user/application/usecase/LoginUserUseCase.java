@@ -1,4 +1,4 @@
-package dev.gabryel.chatpersona.user.application.usercase;
+package dev.gabryel.chatpersona.user.application.usecase;
 
 import dev.gabryel.chatpersona.user.application.dto.LoginUserRequest;
 import dev.gabryel.chatpersona.user.application.dto.LoginUserResponse;

@@ -1,8 +1,8 @@
-package dev.gabryel.chatpersona.user.application.usercase;
+package dev.gabryel.chatpersona.user.application.usecase;
 
 import dev.gabryel.chatpersona.user.application.dto.RegisterUserRequest;
 import dev.gabryel.chatpersona.user.application.dto.RegisterUserResponse;
-import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExists;
+import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExistsException;
 import dev.gabryel.chatpersona.user.application.security.PasswordHash;
 import dev.gabryel.chatpersona.user.domain.User;
 import dev.gabryel.chatpersona.user.domain.UserRepository;
@@ -24,7 +24,7 @@ public class RegisterUserUseCase {
     public RegisterUserResponse execute(RegisterUserRequest request) {
         userRepository.findByEmail(request.email())
                 .ifPresent(user ->{
-                    throw new EmailAlreadyExists();
+                    throw new EmailAlreadyExistsException();
                 });
 
         User.verifyPassword(request.password());

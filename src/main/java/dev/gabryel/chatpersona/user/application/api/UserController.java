@@ -2,7 +2,7 @@ package dev.gabryel.chatpersona.user.application.api;
 
 import dev.gabryel.chatpersona.user.application.dto.*;
 import dev.gabryel.chatpersona.user.application.security.AuthUser;
-import dev.gabryel.chatpersona.user.application.usercase.*;
+import dev.gabryel.chatpersona.user.application.usecase.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
