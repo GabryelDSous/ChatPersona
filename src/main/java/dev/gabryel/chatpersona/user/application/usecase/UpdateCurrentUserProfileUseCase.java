@@ -11,11 +11,11 @@ import dev.gabryel.chatpersona.user.domain.UserRepository;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UpdateNameAndEmailUseCase {
+public class UpdateCurrentUserProfileUseCase {
     private final UserRepository userRepository;
     private final PasswordHash passwordHash;
 
-    public UpdateNameAndEmailUseCase(UserRepository userRepository, PasswordHash passwordHash) {
+    public UpdateCurrentUserProfileUseCase(UserRepository userRepository, PasswordHash passwordHash) {
         this.userRepository = userRepository;
         this.passwordHash = passwordHash;
     }
