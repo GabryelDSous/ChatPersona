@@ -1,5 +1,7 @@
 package dev.gabryel.chatpersona.shared.api.exception;
 
+import dev.gabryel.chatpersona.character.exception.CharacterNotFoundException;
+import dev.gabryel.chatpersona.character.exception.UserNotCharacterOwnerException;
 import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundException;
 import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExistsException;
 import dev.gabryel.chatpersona.user.application.exception.InvalidCredentialsException;
@@ -13,6 +15,32 @@ import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(UserNotCharacterOwnerException.class)
+    public ResponseEntity<ErrorMessage> handleUserNotCharacterOwnerException(UserNotCharacterOwnerException ex,
+                                                                         HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.FORBIDDEN.value(),
+                "FORBIDDEN",
+                ex.getMessage(),
+                request.getPathInfo()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
+    }
+
+    @ExceptionHandler(CharacterNotFoundException.class)
+    public ResponseEntity<ErrorMessage> handleCharacterNotFoundException(CharacterNotFoundException ex,
+                                                                         HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                "NOT FOUND",
+                ex.getMessage(),
+                request.getPathInfo()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
 
     @ExceptionHandler(AuthUserNotFoundException.class)
     public ResponseEntity<ErrorMessage> handleAuthUserNotFoundException(AuthUserNotFoundException ex,
