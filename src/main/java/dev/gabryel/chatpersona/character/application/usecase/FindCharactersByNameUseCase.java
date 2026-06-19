@@ -1,6 +1,6 @@
 package dev.gabryel.chatpersona.character.application.usecase;
 
-import dev.gabryel.chatpersona.character.application.dto.FindCharactersByNameResponse;
+import dev.gabryel.chatpersona.character.application.dto.SearchCharacterResponse;
 import dev.gabryel.chatpersona.character.domain.Character;
 import dev.gabryel.chatpersona.character.domain.CharacterRepository;
 import org.springframework.stereotype.Component;
@@ -15,11 +15,11 @@ public class FindCharactersByNameUseCase {
         this.characterRepository = characterRepository;
     }
 
-    public List<FindCharactersByNameResponse> execute(String name) {
-        List<Character> characters = characterRepository.findByName(name);
+    public List<SearchCharacterResponse> execute(String name) {
+        List<Character> characters = characterRepository.findByNameContainingIgnoreCase(name);
         return characters.stream()
-                .map(c -> new FindCharactersByNameResponse(
-                        c.getName(), c.getTagline()
+                .map(c -> new SearchCharacterResponse(
+                        c.getId(), c.getName(), c.getTagline(), c.getDescription()
                 )
                 ).toList();
     }
