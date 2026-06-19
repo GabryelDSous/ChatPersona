@@ -7,7 +7,7 @@ import java.util.UUID;
 public interface CharacterRepository {
     Optional<Character> findById(UUID id);
     List<Character> findByCreatorId(UUID id);
-    List<Character> findByName(String name);
+    List<Character> findByNameContainingIgnoreCase(String name);
 
     Character save(Character character);
 
