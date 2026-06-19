@@ -22,11 +22,11 @@ public class CreateCharacterUseCase {
     }
 
     public CreateCharacterResponse execute(UUID creatorId, CreateCharacterRequest request) {
-        User user = userRepository.findById(creatorId)
+        userRepository.findById(creatorId)
                 .orElseThrow(AuthUserNotFoundException::new);
         Character character = new Character(
                 UUID.randomUUID(),
-                user.getId(),
+                creatorId,
                 request.name(),
                 request.tagline(),
                 request.description(),
