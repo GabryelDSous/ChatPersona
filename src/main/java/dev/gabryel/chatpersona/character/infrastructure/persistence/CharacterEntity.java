@@ -13,6 +13,7 @@ public class CharacterEntity {
     @Id
     private UUID id;
 
+    @Column(name = "creator_id", nullable = false)
     private UUID creatorId;
 
     @Column(name = "name", length = 120, nullable = false)
@@ -24,7 +25,7 @@ public class CharacterEntity {
     @Column(name = "description", length = 400, nullable = false)
     private String description;
 
-    @Column(name = "name", length = 1000, nullable = false)
+    @Column(name = "greeting", length = 1000, nullable = false)
     private String greeting;
 
     public CharacterEntity() {
