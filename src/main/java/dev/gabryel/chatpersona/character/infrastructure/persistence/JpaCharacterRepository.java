@@ -6,6 +6,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface JpaCharacterRepository extends JpaRepository<CharacterEntity, UUID> {
-    List<CharacterEntity> findByCreatorId(UUID id);
+    List<CharacterEntity> findByCreatorId(UUID creatorId);
     List<CharacterEntity> findByNameContainingIgnoreCase(String name);
 }
