@@ -1,7 +1,9 @@
 package dev.gabryel.chatpersona.character.infrastructure.persistence;
 
 import dev.gabryel.chatpersona.character.domain.Character;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CharacterMapper {
 
     public Character toCharacter(CharacterEntity entity) {
