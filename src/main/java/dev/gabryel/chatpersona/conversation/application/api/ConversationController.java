@@ -1,9 +1,7 @@
 package dev.gabryel.chatpersona.conversation.application.api;
 
-import dev.gabryel.chatpersona.conversation.application.dto.GetConversationByIdResponse;
-import dev.gabryel.chatpersona.conversation.application.dto.ListMyConversationResponse;
-import dev.gabryel.chatpersona.conversation.application.dto.StartConversationRequest;
-import dev.gabryel.chatpersona.conversation.application.dto.StartConversationResponse;
+import dev.gabryel.chatpersona.conversation.application.dto.*;
+import dev.gabryel.chatpersona.conversation.application.usecase.DeleteConversationUseCase;
 import dev.gabryel.chatpersona.conversation.application.usecase.GetConversationByIdUseCase;
 import dev.gabryel.chatpersona.conversation.application.usecase.ListMyConversationUseCase;
 import dev.gabryel.chatpersona.conversation.application.usecase.StartConversationUseCase;
@@ -21,11 +19,13 @@ public class ConversationController {
     private final StartConversationUseCase startConversationUseCase;
     private final ListMyConversationUseCase listMyConversationUseCase;
     private final GetConversationByIdUseCase getConversationByIdUseCase;
+    private final DeleteConversationUseCase deleteConversationUseCase;
 
-    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase) {
+    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase) {
         this.startConversationUseCase = startConversationUseCase;
         this.listMyConversationUseCase = listMyConversationUseCase;
         this.getConversationByIdUseCase = getConversationByIdUseCase;
+        this.deleteConversationUseCase = deleteConversationUseCase;
     }
 
     @PostMapping
@@ -47,5 +47,12 @@ public class ConversationController {
                                                                            @PathVariable("id") UUID conversationId) {
         GetConversationByIdResponse response = getConversationByIdUseCase.execute(authUser.id(), conversationId);
         return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteConversation(@AuthenticationPrincipal AuthUser authUser,
+                                                   @PathVariable("id") UUID conversationId) {
+        deleteConversationUseCase.execute(authUser.id(), conversationId);
+        return ResponseEntity.noContent().build();
     }
 }
