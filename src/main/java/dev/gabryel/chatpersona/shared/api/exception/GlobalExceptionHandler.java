@@ -2,6 +2,8 @@ package dev.gabryel.chatpersona.shared.api.exception;
 
 import dev.gabryel.chatpersona.character.exception.CharacterNotFoundException;
 import dev.gabryel.chatpersona.character.exception.UserNotCharacterOwnerException;
+import dev.gabryel.chatpersona.conversation.application.exception.ConversationNotFoundException;
+import dev.gabryel.chatpersona.conversation.application.exception.UserNotConversationOwnerException;
 import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundException;
 import dev.gabryel.chatpersona.user.application.exception.EmailAlreadyExistsException;
 import dev.gabryel.chatpersona.user.application.exception.InvalidCredentialsException;
@@ -16,6 +18,32 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(UserNotConversationOwnerException.class)
+    public ResponseEntity<ErrorMessage> handleUserNotConversationOwnerException(UserNotConversationOwnerException ex,
+                                                                            HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.FORBIDDEN.value(),
+                "FORBIDDEN",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
+    }
+
+    @ExceptionHandler(ConversationNotFoundException.class)
+    public ResponseEntity<ErrorMessage> handleConversationNotFoundException(ConversationNotFoundException ex,
+                                                                             HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                "NOT FOUND",
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
     @ExceptionHandler(UserNotCharacterOwnerException.class)
     public ResponseEntity<ErrorMessage> handleUserNotCharacterOwnerException(UserNotCharacterOwnerException ex,
                                                                          HttpServletRequest request) {
@@ -24,7 +52,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.FORBIDDEN.value(),
                 "FORBIDDEN",
                 ex.getMessage(),
-                request.getPathInfo()
+                request.getRequestURI()
         );
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
     }
@@ -37,7 +65,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.NOT_FOUND.value(),
                 "NOT FOUND",
                 ex.getMessage(),
-                request.getPathInfo()
+                request.getRequestURI()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
@@ -50,7 +78,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.NOT_FOUND.value(),
                 "NOT FOUND",
                 ex.getMessage(),
-                request.getPathInfo()
+                request.getRequestURI()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
@@ -63,7 +91,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.UNAUTHORIZED.value(),
                 "UNAUTHORIZED",
                 ex.getMessage(),
-                request.getPathInfo()
+                request.getRequestURI()
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
     }
@@ -76,7 +104,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.CONFLICT.value(),
                 "CONFLICT",
                 ex.getMessage(),
-                request.getPathInfo()
+                request.getRequestURI()
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
