@@ -5,9 +5,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface CharacterRepository {
-    Optional<Character> findById(UUID id);
-    List<Character> findByCreatorId(UUID id);
+    Optional<Character> findById(UUID characterId);
+    List<Character> findByCreatorId(UUID creatorId);
     List<Character> findByNameContainingIgnoreCase(String name);
+    List<Character> findByIds(List<UUID> ids);
 
     Character save(Character character);
 
