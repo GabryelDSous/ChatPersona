@@ -19,14 +19,14 @@ public class JpaCharacterRepositoryAdapter implements CharacterRepository {
     }
 
     @Override
-    public Optional<Character> findById(UUID id) {
-        return jpaCharacterRepository.findById(id)
+    public Optional<Character> findById(UUID characterId) {
+        return jpaCharacterRepository.findById(characterId)
                 .map(characterMapper::toCharacter);
     }
 
     @Override
-    public List<Character> findByCreatorId(UUID id) {
-        return jpaCharacterRepository.findByCreatorId(id).stream()
+    public List<Character> findByCreatorId(UUID creatorId) {
+        return jpaCharacterRepository.findByCreatorId(creatorId).stream()
                 .map(characterMapper::toCharacter)
                 .toList();
     }
@@ -34,6 +34,13 @@ public class JpaCharacterRepositoryAdapter implements CharacterRepository {
     @Override
     public List<Character> findByNameContainingIgnoreCase(String name) {
         return jpaCharacterRepository.findByNameContainingIgnoreCase(name).stream()
+                .map(characterMapper::toCharacter)
+                .toList();
+    }
+
+    @Override
+    public List<Character> findByIds(List<UUID> ids) {
+        return jpaCharacterRepository.findByIdIn(ids).stream()
                 .map(characterMapper::toCharacter)
                 .toList();
     }
