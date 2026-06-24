@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/character")
+@RequestMapping("/characters")
 public class CharacterController {
     private final CreateCharacterUseCase createCharacterUseCase;
     private final FindCharactersByNameUseCase getCharacterUseCase;
