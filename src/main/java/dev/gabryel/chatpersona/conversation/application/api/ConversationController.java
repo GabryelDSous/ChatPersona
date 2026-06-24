@@ -1,10 +1,7 @@
 package dev.gabryel.chatpersona.conversation.application.api;
 
 import dev.gabryel.chatpersona.conversation.application.dto.*;
-import dev.gabryel.chatpersona.conversation.application.usecase.DeleteConversationUseCase;
-import dev.gabryel.chatpersona.conversation.application.usecase.GetConversationByIdUseCase;
-import dev.gabryel.chatpersona.conversation.application.usecase.ListMyConversationUseCase;
-import dev.gabryel.chatpersona.conversation.application.usecase.StartConversationUseCase;
+import dev.gabryel.chatpersona.conversation.application.usecase.*;
 import dev.gabryel.chatpersona.user.application.security.AuthUser;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -20,12 +17,14 @@ public class ConversationController {
     private final ListMyConversationUseCase listMyConversationUseCase;
     private final GetConversationByIdUseCase getConversationByIdUseCase;
     private final DeleteConversationUseCase deleteConversationUseCase;
+    private final SendMessageUseCase sendMessageUseCase;
 
-    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase) {
+    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase, SendMessageUseCase sendMessageUseCase) {
         this.startConversationUseCase = startConversationUseCase;
         this.listMyConversationUseCase = listMyConversationUseCase;
         this.getConversationByIdUseCase = getConversationByIdUseCase;
         this.deleteConversationUseCase = deleteConversationUseCase;
+        this.sendMessageUseCase = sendMessageUseCase;
     }
 
     @PostMapping
@@ -54,5 +53,13 @@ public class ConversationController {
                                                    @PathVariable("id") UUID conversationId) {
         deleteConversationUseCase.execute(authUser.id(), conversationId);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/messages")
+    public ResponseEntity<SendMessageResponse> sendMessage(@AuthenticationPrincipal AuthUser authUser,
+                                                           @PathVariable("id") UUID conversationId,
+                                                           @RequestBody SendMessageRequest request) {
+        SendMessageResponse response = sendMessageUseCase.execute(authUser.id(), conversationId, request);
+        return ResponseEntity.ok(response);
     }
 }
