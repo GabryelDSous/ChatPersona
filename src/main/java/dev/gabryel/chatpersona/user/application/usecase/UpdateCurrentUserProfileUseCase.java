@@ -28,7 +28,7 @@ public class UpdateCurrentUserProfileUseCase {
             throw new InvalidCredentialsException();
 
         user.changeName(request.name());
-        user.changePassword(request.email());
+        user.changeEmail(request.email());
 
         User saved = userRepository.save(user);
 
