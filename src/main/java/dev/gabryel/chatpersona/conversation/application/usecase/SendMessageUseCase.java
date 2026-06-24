@@ -1,0 +1,72 @@
+package dev.gabryel.chatpersona.conversation.application.usecase;
+
+import dev.gabryel.chatpersona.character.domain.Character;
+import dev.gabryel.chatpersona.character.domain.CharacterRepository;
+import dev.gabryel.chatpersona.character.exception.CharacterNotFoundException;
+import dev.gabryel.chatpersona.conversation.application.ai.AiChatGateway;
+import dev.gabryel.chatpersona.conversation.application.ai.AiMessage;
+import dev.gabryel.chatpersona.conversation.application.ai.ChatContext;
+import dev.gabryel.chatpersona.conversation.application.dto.SendMessageRequest;
+import dev.gabryel.chatpersona.conversation.application.dto.SendMessageResponse;
+import dev.gabryel.chatpersona.conversation.application.exception.ConversationNotFoundException;
+import dev.gabryel.chatpersona.conversation.application.exception.UserNotConversationOwnerException;
+import dev.gabryel.chatpersona.conversation.domain.*;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.UUID;
+
+@Component
+public class SendMessageUseCase {
+    private final ConversationRepository conversationRepository;
+    private final CharacterRepository characterRepository;
+    private final MessageRepository messageRepository;
+    private final AiChatGateway aiChatGateway;
+
+    public SendMessageUseCase(ConversationRepository conversationRepository, CharacterRepository characterRepository, MessageRepository messageRepository, AiChatGateway aiChatGateway) {
+        this.conversationRepository = conversationRepository;
+        this.characterRepository = characterRepository;
+        this.messageRepository = messageRepository;
+        this.aiChatGateway = aiChatGateway;
+    }
+
+    @Transactional
+    public SendMessageResponse execute(UUID authUserId, UUID conversationId, SendMessageRequest request) {
+        Conversation conversation = conversationRepository.findById(conversationId)
+                .orElseThrow(ConversationNotFoundException::new);
+
+        if (!conversation.getUserId().equals(authUserId))
+            throw new UserNotConversationOwnerException();
+
+        Character character = characterRepository.findById(conversation.getCharacterId())
+                .orElseThrow(CharacterNotFoundException::new);
+
+        List<AiMessage> history = messageRepository.findByConversationId(conversationId).stream()
+                .map(message -> new AiMessage(message.getRole(), message.getContent())).toList();
+
+        String userMessageContent = request.content();
+
+        ChatContext context = new ChatContext(
+                character.getName(), character.getDescription(),
+                history, userMessageContent
+        );
+
+        String answer = aiChatGateway.generateAnswer(context);
+
+        Message userMessage = new Message(
+                UUID.randomUUID(), conversationId,
+                MessageRole.USER, userMessageContent
+        );
+
+        Message assistantMessage = new Message(
+                UUID.randomUUID(), conversationId,
+                MessageRole.ASSISTANT, answer
+        );
+
+        List<Message> messages = List.of(userMessage, assistantMessage);
+        messageRepository.saveAll(messages);
+
+        return new SendMessageResponse(answer);
+    }
+}
