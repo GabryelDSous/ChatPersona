@@ -1,4 +1,4 @@
-package dev.gabryel.chatpersona.conversation.infrastructure.persistence;
+package dev.gabryel.chatpersona.conversation.infrastructure.persistence.message;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -1,4 +1,4 @@
-package dev.gabryel.chatpersona.conversation.infrastructure.persistence;
+package dev.gabryel.chatpersona.conversation.infrastructure.persistence.message;
 
 import dev.gabryel.chatpersona.conversation.domain.Message;
 import org.springframework.stereotype.Component;
