@@ -19,21 +19,17 @@ import java.util.UUID;
 
 @Component
 public class GetConversationByIdUseCase {
-    private final UserRepository userRepository;
     private final CharacterRepository characterRepository;
     private final ConversationRepository conversationRepository;
     private final MessageRepository messageRepository;
 
-    public GetConversationByIdUseCase(UserRepository userRepository, CharacterRepository characterRepository, ConversationRepository conversationRepository, MessageRepository messageRepository) {
-        this.userRepository = userRepository;
+    public GetConversationByIdUseCase(CharacterRepository characterRepository, ConversationRepository conversationRepository, MessageRepository messageRepository) {
         this.characterRepository = characterRepository;
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
     }
 
     public GetConversationByIdResponse execute(UUID authUserId, UUID conversationId) {
-        userRepository.findById(authUserId).orElseThrow(AuthUserNotFoundException::new);
-
         Conversation conversation = conversationRepository.findById(conversationId)
                 .orElseThrow(ConversationNotFoundException::new);
 
