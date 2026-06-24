@@ -10,6 +10,7 @@ import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundExcept
 import dev.gabryel.chatpersona.user.domain.UserRepository;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Component
@@ -45,7 +46,8 @@ public class StartConversationUseCase {
                 UUID.randomUUID(),
                 conversation.getId(),
                 MessageRole.ASSISTANT,
-                character.getGreeting()
+                character.getGreeting(),
+                Instant.now()
         );
 
         messageRepository.save(greetingMessage);

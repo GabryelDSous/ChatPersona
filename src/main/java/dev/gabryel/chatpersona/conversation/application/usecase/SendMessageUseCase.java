@@ -14,6 +14,7 @@ import dev.gabryel.chatpersona.conversation.domain.*;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -56,12 +57,14 @@ public class SendMessageUseCase {
 
         Message userMessage = new Message(
                 UUID.randomUUID(), conversationId,
-                MessageRole.USER, userMessageContent
+                MessageRole.USER, userMessageContent,
+                Instant.now()
         );
 
         Message assistantMessage = new Message(
                 UUID.randomUUID(), conversationId,
-                MessageRole.ASSISTANT, answer
+                MessageRole.ASSISTANT, answer,
+                Instant.now()
         );
 
         List<Message> messages = List.of(userMessage, assistantMessage);
