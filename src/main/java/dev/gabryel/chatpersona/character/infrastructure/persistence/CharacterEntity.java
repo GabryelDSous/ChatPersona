@@ -22,10 +22,10 @@ public class CharacterEntity {
     @Column(name = "tagline", length = 100, nullable = false)
     private String tagline;
 
-    @Column(name = "description", length = 400, nullable = false)
+    @Column(name = "description", length = 1000, nullable = false)
     private String description;
 
-    @Column(name = "greeting", length = 1000, nullable = false)
+    @Column(name = "greeting", length = 2000, nullable = false)
     private String greeting;
 
     public CharacterEntity() {
