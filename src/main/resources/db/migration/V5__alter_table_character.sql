@@ -1,0 +1,2 @@
+ALTER TABLE tb_characters
+ALTER COLUMN description TYPE VARCHAR(1000);

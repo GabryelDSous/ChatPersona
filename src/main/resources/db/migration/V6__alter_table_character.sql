@@ -1,0 +1,2 @@
+ALTER TABLE tb_characters
+ALTER COLUMN greeting TYPE VARCHAR(2000);
