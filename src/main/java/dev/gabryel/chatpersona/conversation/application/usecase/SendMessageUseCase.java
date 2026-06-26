@@ -11,6 +11,9 @@ import dev.gabryel.chatpersona.conversation.application.dto.SendMessageResponse;
 import dev.gabryel.chatpersona.conversation.application.exception.ConversationNotFoundException;
 import dev.gabryel.chatpersona.conversation.application.exception.UserNotConversationOwnerException;
 import dev.gabryel.chatpersona.conversation.domain.*;
+import dev.gabryel.chatpersona.user.application.exception.AuthUserNotFoundException;
+import dev.gabryel.chatpersona.user.domain.User;
+import dev.gabryel.chatpersona.user.domain.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 
@@ -21,12 +24,14 @@ import java.util.UUID;
 @Component
 public class SendMessageUseCase {
     private final ConversationRepository conversationRepository;
+    private final UserRepository userRepository;
     private final CharacterRepository characterRepository;
     private final MessageRepository messageRepository;
     private final AiChatGateway aiChatGateway;
 
-    public SendMessageUseCase(ConversationRepository conversationRepository, CharacterRepository characterRepository, MessageRepository messageRepository, AiChatGateway aiChatGateway) {
+    public SendMessageUseCase(ConversationRepository conversationRepository, UserRepository userRepository, CharacterRepository characterRepository, MessageRepository messageRepository, AiChatGateway aiChatGateway) {
         this.conversationRepository = conversationRepository;
+        this.userRepository = userRepository;
         this.characterRepository = characterRepository;
         this.messageRepository = messageRepository;
         this.aiChatGateway = aiChatGateway;
@@ -36,6 +41,7 @@ public class SendMessageUseCase {
     public SendMessageResponse execute(UUID authUserId, UUID conversationId, SendMessageRequest request) {
         Conversation conversation = conversationRepository.findById(conversationId)
                 .orElseThrow(ConversationNotFoundException::new);
+        User user = userRepository.findById(authUserId).orElseThrow(AuthUserNotFoundException::new);
 
         if (!conversation.getUserId().equals(authUserId))
             throw new UserNotConversationOwnerException();
@@ -49,7 +55,7 @@ public class SendMessageUseCase {
         String userMessageContent = request.content();
 
         ChatContext context = new ChatContext(
-                character.getName(), character.getDescription(),
+                character.getName(), user.getName(), character.getDescription(),
                 history, userMessageContent
         );
 
