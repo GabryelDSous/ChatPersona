@@ -19,7 +19,7 @@ public class MessageEntity {
     @Column(name = "role", nullable = false, length = 20)
     private MessageRole role;
 
-    @Column(name = "content", nullable = false, length = 2000)
+    @Column(name = "content", nullable = false, length = 3000)
     private String content;
 
     @Column(name = "created_at", nullable = false)
