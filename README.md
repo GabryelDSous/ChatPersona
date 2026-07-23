@@ -20,6 +20,8 @@ REST API for creating AI-powered characters and managing persistent conversation
 - Persistent chat history stored in PostgreSQL
 - AI-generated responses through Spring AI
 - Role-based access control
+- Update conversation messages
+
 
 ## User
 | Method | Endpoit | Description |
@@ -44,6 +46,7 @@ REST API for creating AI-powered characters and managing persistent conversation
 | GET | /conversations/me | List my conversations |
 | DELETE | /conversations/{id} | Delete conversation by id |
 | POST | /conversation/{id}/messages | Send a message |
+| PUT | /conversation/{id}/messages/{messageId} | Update messages |
 
 ## JSON Requests
 ### User Registration
@@ -83,7 +86,7 @@ REST API for creating AI-powered characters and managing persistent conversation
 }
 ```
 ### Send Message
-`conversations/{id}/messages`
+`POST conversations/{id}/messages`
 ```JSON
 {
     "content":"Hello, what are you doing"
@@ -147,5 +150,6 @@ mvn spring-boot:run
 ```
 
 ## Future Improvements
-- Update messages
 - Multiple AI providers
+- User personas
+- Web frontend
