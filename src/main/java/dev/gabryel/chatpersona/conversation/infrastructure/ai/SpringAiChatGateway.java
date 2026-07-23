@@ -18,8 +18,8 @@ import java.util.List;
 public class SpringAiChatGateway implements AiChatGateway {
     private final ChatClient chatClient;
 
-    public SpringAiChatGateway(@Qualifier("ollamaChatClient") ChatClient ollamaChatClient) {
-        this.chatClient = ollamaChatClient;
+    public SpringAiChatGateway(@Qualifier("openaiChatClient") ChatClient openaiChatClient) {
+        this.chatClient = openaiChatClient;
     }
 
     @Override
