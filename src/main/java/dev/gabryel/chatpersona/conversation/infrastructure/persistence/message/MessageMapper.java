@@ -12,7 +12,8 @@ public class MessageMapper {
                 entity.getConversationId(),
                 entity.getRole(),
                 entity.getContent(),
-                entity.getCreatedAt()
+                entity.getCreatedAt(),
+                entity.getUpdatedAt()
         );
     }
 
@@ -22,7 +23,8 @@ public class MessageMapper {
                 message.getConversationId(),
                 message.getRole(),
                 message.getContent(),
-                message.getCreatedAt()
+                message.getCreatedAt(),
+                message.getUpdatedAt()
         );
     }
 }
