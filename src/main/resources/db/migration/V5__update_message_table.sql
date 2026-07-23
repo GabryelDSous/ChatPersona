@@ -1,0 +1,2 @@
+ALTER TABLE tb_messages
+ADD updated_at TIMESTAMP WITH TIME ZONE NOT NULL;
