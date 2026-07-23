@@ -25,15 +25,19 @@ public class MessageEntity {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
     public MessageEntity() {
     }
 
-    public MessageEntity(UUID id, UUID conversationId, MessageRole role, String content, Instant createdAt) {
+    public MessageEntity(UUID id, UUID conversationId, MessageRole role, String content, Instant createdAt, Instant updatedAt) {
         this.id = id;
         this.conversationId = conversationId;
         this.role = role;
         this.content = content;
         this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     public UUID getId() {
@@ -54,5 +58,9 @@ public class MessageEntity {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
     }
 }
