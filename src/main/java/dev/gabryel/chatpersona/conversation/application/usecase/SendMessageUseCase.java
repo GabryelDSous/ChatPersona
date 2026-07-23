@@ -64,13 +64,13 @@ public class SendMessageUseCase {
         Message userMessage = new Message(
                 UUID.randomUUID(), conversationId,
                 MessageRole.USER, userMessageContent,
-                Instant.now()
+                Instant.now(), Instant.now()
         );
 
         Message assistantMessage = new Message(
                 UUID.randomUUID(), conversationId,
                 MessageRole.ASSISTANT, answer,
-                Instant.now()
+                Instant.now(), Instant.now()
         );
 
         List<Message> messages = List.of(userMessage, assistantMessage);
