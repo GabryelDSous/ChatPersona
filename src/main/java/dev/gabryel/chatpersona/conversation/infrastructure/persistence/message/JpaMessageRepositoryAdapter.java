@@ -5,21 +5,27 @@ import dev.gabryel.chatpersona.conversation.domain.MessageRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 public class JpaMessageRepositoryAdapter implements MessageRepository {
-    private final JpaMessageRepository messageRepository;
+    private final JpaMessageRepository jpaMessageRepository;
     private final MessageMapper messageMapper;
 
-    public JpaMessageRepositoryAdapter(JpaMessageRepository messageRepository, MessageMapper messageMapper) {
-        this.messageRepository = messageRepository;
+    public JpaMessageRepositoryAdapter(JpaMessageRepository jpaMessageRepository, MessageMapper messageMapper) {
+        this.jpaMessageRepository = jpaMessageRepository;
         this.messageMapper = messageMapper;
     }
 
     @Override
+    public Optional<Message> findById(UUID id) {
+        return jpaMessageRepository.findById(id).map(messageMapper::toDomain);
+    }
+
+    @Override
     public List<Message> findByConversationId(UUID conversationId) {
-        return messageRepository.findByConversationIdOrderByCreatedAtAsc(conversationId).stream()
+        return jpaMessageRepository.findByConversationIdOrderByCreatedAtAsc(conversationId).stream()
                 .map(messageMapper::toDomain)
                 .toList();
     }
@@ -27,7 +33,7 @@ public class JpaMessageRepositoryAdapter implements MessageRepository {
     @Override
     public Message save(Message message) {
         MessageEntity entity = messageMapper.toEntity(message);
-        MessageEntity saved = messageRepository.save(entity);
+        MessageEntity saved = jpaMessageRepository.save(entity);
         return messageMapper.toDomain(saved);
     }
 
@@ -35,7 +41,7 @@ public class JpaMessageRepositoryAdapter implements MessageRepository {
     public List<Message> saveAll(List<Message> messages) {
         List<MessageEntity> entities = messages.stream()
                 .map(messageMapper::toEntity).toList();
-        List<MessageEntity> messagesSaved = messageRepository.saveAll(entities);
+        List<MessageEntity> messagesSaved = jpaMessageRepository.saveAll(entities);
         return messagesSaved.stream()
                 .map(messageMapper::toDomain)
                 .toList();
