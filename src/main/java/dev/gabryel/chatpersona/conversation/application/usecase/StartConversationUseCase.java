@@ -47,6 +47,7 @@ public class StartConversationUseCase {
                 conversation.getId(),
                 MessageRole.ASSISTANT,
                 character.getGreeting(),
+                Instant.now(),
                 Instant.now()
         );
 
