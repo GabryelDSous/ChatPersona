@@ -18,13 +18,15 @@ public class ConversationController {
     private final GetConversationByIdUseCase getConversationByIdUseCase;
     private final DeleteConversationUseCase deleteConversationUseCase;
     private final SendMessageUseCase sendMessageUseCase;
+    private final UpdateMessageUseCase updateMessageUseCase;
 
-    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase, SendMessageUseCase sendMessageUseCase) {
+    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase, SendMessageUseCase sendMessageUseCase, UpdateMessageUseCase updateMessageUseCase) {
         this.startConversationUseCase = startConversationUseCase;
         this.listMyConversationUseCase = listMyConversationUseCase;
         this.getConversationByIdUseCase = getConversationByIdUseCase;
         this.deleteConversationUseCase = deleteConversationUseCase;
         this.sendMessageUseCase = sendMessageUseCase;
+        this.updateMessageUseCase = updateMessageUseCase;
     }
 
     @PostMapping
@@ -60,6 +62,15 @@ public class ConversationController {
                                                            @PathVariable("id") UUID conversationId,
                                                            @RequestBody SendMessageRequest request) {
         SendMessageResponse response = sendMessageUseCase.execute(authUser.id(), conversationId, request);
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/{id}/messages/{messageId}")
+    public ResponseEntity<UpdateMessageResponse> updateMessage(@AuthenticationPrincipal AuthUser authUser,
+                                                               @PathVariable(name = "id") UUID conversationId,
+                                                               @PathVariable(name = "messageId") UUID messageId,
+                                                               @RequestBody UpdateMessageRequest request) {
+        UpdateMessageResponse response = updateMessageUseCase.execute(authUser.id(), conversationId, messageId, request);
         return ResponseEntity.ok(response);
     }
 }
