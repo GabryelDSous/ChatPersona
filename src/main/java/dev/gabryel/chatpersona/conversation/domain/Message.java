@@ -9,24 +9,36 @@ public class Message {
     private MessageRole role;
     private String content;
     private Instant createdAt;
+    private Instant updatedAt;
 
-    public Message(UUID id, UUID conversationId, MessageRole role, String content, Instant createdAt) {
+    public Message(UUID id, UUID conversationId, MessageRole role, String content, Instant createdAt, Instant updatedAt) {
         if (id == null)
             throw new IllegalArgumentException("Id cannot be null");
         if (conversationId == null)
             throw new IllegalArgumentException("Conversation id cannot be null");
         if (role == null)
             throw new IllegalArgumentException("Role cannot be null");
-        if (content == null || content.isBlank())
-            throw new IllegalArgumentException("Content cannot be blank");
         if (createdAt == null)
-            throw new IllegalArgumentException("Created at cannot be blank");
+            throw new IllegalArgumentException("CreatedAt cannot be blank");
 
         this.id = id;
         this.conversationId = conversationId;
         this.role = role;
-        this.content = content.trim();
+        changeContent(content);
         this.createdAt = createdAt;
+        changeUpdateAt(updatedAt);
+    }
+
+    public void changeContent(String newContent) {
+        if (newContent == null || newContent.isBlank())
+            throw new IllegalArgumentException("Message cannot be blank");
+        this.content = newContent.trim();
+    }
+
+    public void changeUpdateAt(Instant newUpdatedAt) {
+        if (newUpdatedAt == null)
+            throw new IllegalArgumentException("UpdatedAt cannot be blank");
+        this.updatedAt = newUpdatedAt;
     }
 
     public UUID getId() {
@@ -47,5 +59,9 @@ public class Message {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
     }
 }
