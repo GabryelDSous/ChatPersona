@@ -19,14 +19,16 @@ public class ConversationController {
     private final DeleteConversationUseCase deleteConversationUseCase;
     private final SendMessageUseCase sendMessageUseCase;
     private final UpdateMessageUseCase updateMessageUseCase;
+    private final DeleteMessageUseCase deleteMessageUseCase;
 
-    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase, SendMessageUseCase sendMessageUseCase, UpdateMessageUseCase updateMessageUseCase) {
+    public ConversationController(StartConversationUseCase startConversationUseCase, ListMyConversationUseCase listMyConversationUseCase, GetConversationByIdUseCase getConversationByIdUseCase, DeleteConversationUseCase deleteConversationUseCase, SendMessageUseCase sendMessageUseCase, UpdateMessageUseCase updateMessageUseCase, DeleteMessageUseCase deleteMessageUseCase) {
         this.startConversationUseCase = startConversationUseCase;
         this.listMyConversationUseCase = listMyConversationUseCase;
         this.getConversationByIdUseCase = getConversationByIdUseCase;
         this.deleteConversationUseCase = deleteConversationUseCase;
         this.sendMessageUseCase = sendMessageUseCase;
         this.updateMessageUseCase = updateMessageUseCase;
+        this.deleteMessageUseCase = deleteMessageUseCase;
     }
 
     @PostMapping
@@ -72,5 +74,14 @@ public class ConversationController {
                                                                @RequestBody UpdateMessageRequest request) {
         UpdateMessageResponse response = updateMessageUseCase.execute(authUser.id(), conversationId, messageId, request);
         return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}/messages/{messageId}")
+    public ResponseEntity<Void> deleteMessage(@AuthenticationPrincipal AuthUser authUser,
+                                                @PathVariable(name = "id") UUID conversationId,
+                                                @PathVariable(name = "messageId") UUID messageId) {
+        deleteMessageUseCase.execute(authUser.id(), conversationId, messageId);
+
+        return ResponseEntity.noContent().build();
     }
 }
