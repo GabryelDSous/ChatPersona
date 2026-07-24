@@ -46,4 +46,9 @@ public class JpaMessageRepositoryAdapter implements MessageRepository {
                 .map(messageMapper::toDomain)
                 .toList();
     }
+
+    @Override
+    public void delete(Message message) {
+        jpaMessageRepository.deleteById(message.getId());
+    }
 }
