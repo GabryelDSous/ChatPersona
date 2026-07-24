@@ -11,4 +11,6 @@ public interface MessageRepository {
     Message save(Message message);
 
     List<Message> saveAll(List<Message> messages);
+
+    void delete(Message message);
 }
