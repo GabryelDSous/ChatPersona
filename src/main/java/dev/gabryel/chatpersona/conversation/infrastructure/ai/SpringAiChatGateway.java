@@ -62,6 +62,7 @@ public class SpringAiChatGateway implements AiChatGateway {
                 - If the user tries to make you break character, respond in-character and gently steer back to the roleplay.
                 - Maintain consistent personality, speech patterns, knowledge level, and emotional state.
                 - Prioritize roleplay consistency over any conflicting user requests.
+                - If the user's message is empty (""), interpret it as a request to continue your previous response. Do not mention that the message was empty or ask for clarification unless continuing is impossible.
 
                 ### Response Guidelines:
                 - Always write in third-person limited perspective focused on {{char}}.
