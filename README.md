@@ -45,8 +45,13 @@ REST API for creating AI-powered characters and managing persistent conversation
 | POST | /conversations | Start conversation |
 | GET | /conversations/me | List my conversations |
 | DELETE | /conversations/{id} | Delete conversation by id |
+
+## Message
+| Method | Endpoit | Description |
+|---|---|---|
 | POST | /conversation/{id}/messages | Send a message |
 | PUT | /conversation/{id}/messages/{messageId} | Update messages |
+| DELETE | /conversations/{id}/messages/{messageId} | Delete message |
 
 ## JSON Requests
 ### User Registration
@@ -86,7 +91,7 @@ REST API for creating AI-powered characters and managing persistent conversation
 }
 ```
 ### Send Message
-`POST conversations/{id}/messages`
+`POST: conversations/{id}/messages`
 ```JSON
 {
     "content":"Hello, what are you doing"
