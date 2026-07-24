@@ -26,7 +26,7 @@ public class UserController {
         this.updateNameAndEmailUseCase = updateNameAndEmailUseCase;
     }
 
-    @PostMapping("/register")
+    @PostMapping
     public ResponseEntity<RegisterUserResponse> registerUser(@RequestBody RegisterUserRequest request) {
         RegisterUserResponse response = registerUserUseCase.execute(request);
         return ResponseEntity.ok(response);
