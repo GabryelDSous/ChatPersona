@@ -30,8 +30,8 @@ public class Message {
     }
 
     public void changeContent(String newContent) {
-        if (newContent == null || newContent.isBlank())
-            throw new IllegalArgumentException("Message cannot be blank");
+        if (newContent == null)
+            throw new IllegalArgumentException("Message cannot be null");
         this.content = newContent.trim();
     }
 
