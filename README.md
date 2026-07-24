@@ -20,7 +20,8 @@ REST API for creating AI-powered characters and managing persistent conversation
 - Persistent chat history stored in PostgreSQL
 - AI-generated responses through Spring AI
 - Role-based access control
-- Update conversation messages
+- Update and delete conversation message
+- Empty messages interpreted as "continue previous response"
 
 
 ## User
