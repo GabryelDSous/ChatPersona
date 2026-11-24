@@ -27,7 +27,7 @@ REST API for creating AI-powered characters and managing persistent conversation
 ## User
 | Method | Endpoit | Description |
 |---|---|---|
-| POST | /users/register | User Register |
+| POST | /users | User Register |
 | POST | /users/login | User Login |
 | GET | /users/me | Get current use |
 | DELETE | /users/me | Delete current user |
