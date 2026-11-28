@@ -39,9 +39,8 @@ public class JpaUserRepositoryAdapter implements UserRepository {
     }
 
     @Override
-    public List<User> findByRole(UserRole role) {
-        return jpaUserRepository.findByRole(role)
-                .stream()
+    public List<User> findUsersByIds(List<UUID> ids) {
+        return jpaUserRepository.findAllById(ids).stream()
                 .map(UserPersistenceMapper::toUserDomain)
                 .toList();
     }
