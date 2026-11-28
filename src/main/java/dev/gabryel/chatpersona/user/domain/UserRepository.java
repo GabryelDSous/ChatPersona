@@ -8,7 +8,7 @@ public interface UserRepository {
     Optional<User> findById(UUID id);
     List<User> findByName(String name);
     Optional<User> findByEmail(String email);
-    List<User> findByRole(UserRole role);
+    List<User> findUsersByIds(List<UUID> ids);
 
     User save(User user);
 
