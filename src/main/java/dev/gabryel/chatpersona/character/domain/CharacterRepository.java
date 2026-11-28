@@ -9,6 +9,7 @@ public interface CharacterRepository {
     List<Character> findByCreatorId(UUID creatorId);
     List<Character> findByNameContainingIgnoreCase(String name);
     List<Character> findByIds(List<UUID> ids);
+    List<Character> findAll();
 
     Character save(Character character);
 
