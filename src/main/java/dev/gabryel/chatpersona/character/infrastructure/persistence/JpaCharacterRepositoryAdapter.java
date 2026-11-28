@@ -46,6 +46,13 @@ public class JpaCharacterRepositoryAdapter implements CharacterRepository {
     }
 
     @Override
+    public List<Character> findAll() {
+        return jpaCharacterRepository.findAll().stream()
+                .map(characterMapper::toCharacter)
+                .toList();
+    }
+
+    @Override
     public Character save(Character character) {
         CharacterEntity characterEntity = characterMapper.toEntity(character);
         CharacterEntity savedEntity = jpaCharacterRepository.save(characterEntity);
