@@ -10,18 +10,21 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/characters")
 public class CharacterController {
     private final CreateCharacterUseCase createCharacterUseCase;
+    private final FindAllCharacterUseCase findAllCharacterUseCase;
     private final FindCharactersByNameUseCase getCharacterUseCase;
     private final ListMyCharactersUseCase listMyCharactersUseCase;
     private final GetCharacterByIdUseCase getCharacterByIdUseCase;
     private final UpdateCharacterUseCase updateCharacterUseCase;
     private final DeleteCharacterUseCase deleteCharacterUseCase;
 
-    public CharacterController(CreateCharacterUseCase createCharacterUseCase, FindCharactersByNameUseCase getCharacterUseCase, ListMyCharactersUseCase listMyCharactersUseCase, GetCharacterByIdUseCase getCharacterByIdUseCase, UpdateCharacterUseCase updateCharacterUseCase, DeleteCharacterUseCase deleteCharacterUseCase) {
+    public CharacterController(CreateCharacterUseCase createCharacterUseCase, FindAllCharacterUseCase findAllCharacterUseCase, FindCharactersByNameUseCase getCharacterUseCase, ListMyCharactersUseCase listMyCharactersUseCase, GetCharacterByIdUseCase getCharacterByIdUseCase, UpdateCharacterUseCase updateCharacterUseCase, DeleteCharacterUseCase deleteCharacterUseCase) {
         this.createCharacterUseCase = createCharacterUseCase;
+        this.findAllCharacterUseCase = findAllCharacterUseCase;
         this.getCharacterUseCase = getCharacterUseCase;
         this.listMyCharactersUseCase = listMyCharactersUseCase;
         this.getCharacterByIdUseCase = getCharacterByIdUseCase;
@@ -34,6 +37,12 @@ public class CharacterController {
                                                                    @RequestBody CreateCharacterRequest request) {
         CreateCharacterResponse response = createCharacterUseCase.execute(authUser.id(), request);
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<FindAllCharacterResponse>> findAllCharacters() {
+        List<FindAllCharacterResponse> characters = findAllCharacterUseCase.execute();
+        return ResponseEntity.ok(characters);
     }
 
     @GetMapping
