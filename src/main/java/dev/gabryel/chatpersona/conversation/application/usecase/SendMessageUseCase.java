@@ -76,6 +76,6 @@ public class SendMessageUseCase {
         List<Message> messages = List.of(userMessage, assistantMessage);
         messageRepository.saveAll(messages);
 
-        return new SendMessageResponse(answer);
+        return new SendMessageResponse(assistantMessage.getId(), assistantMessage.getContent());
     }
 }

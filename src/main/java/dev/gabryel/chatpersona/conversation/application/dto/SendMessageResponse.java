@@ -1,4 +1,6 @@
 package dev.gabryel.chatpersona.conversation.application.dto;
 
-public record SendMessageResponse(String answer) {
+import java.util.UUID;
+
+public record SendMessageResponse(UUID messageId, String answer) {
 }
