@@ -9,7 +9,8 @@ public class UserPersistenceMapper {
                 entity.getName(),
                 entity.getEmail(),
                 entity.getPasswordHash(),
-                entity.getRole()
+                entity.getRole(),
+                entity.getUserImgPath()
         );
     }
 
@@ -19,7 +20,8 @@ public class UserPersistenceMapper {
                 user.getName(),
                 user.getEmail(),
                 user.getPasswordHash(),
-                user.getRole()
+                user.getRole(),
+                user.getUserImgPath()
         );
     }
 }

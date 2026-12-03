@@ -19,7 +19,7 @@ public class GetCurrentUserUseCase {
         User user = userRepository.findById(authUser.id())
                 .orElseThrow(AuthUserNotFoundException::new);
         return new GetCurrentUserResponse(
-                user.getId(), user.getName(), user.getEmail(), user.getRole()
+                user.getId(), user.getName(), user.getEmail(), user.getRole(), user.getUserImgPath()
         );
     }
 }

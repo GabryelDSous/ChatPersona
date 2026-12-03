@@ -29,15 +29,19 @@ public class UserEntity {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
+    @Column(name = "user_img_path")
+    private String userImgPath;
+
     public UserEntity() {
     }
 
-    public UserEntity(UUID id, String name, String email, String passwordHash, UserRole role) {
+    public UserEntity(UUID id, String name, String email, String passwordHash, UserRole role, String userImgPath) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
         this.role = role;
+        this.userImgPath = userImgPath;
     }
 
     public UUID getId() {
@@ -58,5 +62,9 @@ public class UserEntity {
 
     public UserRole getRole() {
         return role;
+    }
+
+    public String getUserImgPath() {
+        return userImgPath;
     }
 }

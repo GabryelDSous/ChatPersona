@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -14,14 +15,16 @@ public class UserController {
     private final LoginUserUseCase loginUserUseCase;
     private final GetCurrentUserUseCase getCurrentUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
+    private final UpdateUserImgPathUseCase updateUserImgPathUseCase;
     private final UpdateCurrentUserPasswordUseCase updatePasswordUseCase;
     private final UpdateCurrentUserProfileUseCase updateNameAndEmailUseCase;
 
-    public UserController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GetCurrentUserUseCase getCurrentUserUseCase, DeleteUserUseCase deleteUserUseCase, UpdateCurrentUserPasswordUseCase updatePasswordUseCase, UpdateCurrentUserProfileUseCase updateNameAndEmailUseCase) {
+    public UserController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GetCurrentUserUseCase getCurrentUserUseCase, DeleteUserUseCase deleteUserUseCase, UpdateUserImgPathUseCase updateUserImgPathUseCase, UpdateCurrentUserPasswordUseCase updatePasswordUseCase, UpdateCurrentUserProfileUseCase updateNameAndEmailUseCase) {
         this.registerUserUseCase = registerUserUseCase;
         this.loginUserUseCase = loginUserUseCase;
         this.getCurrentUserUseCase = getCurrentUserUseCase;
         this.deleteUserUseCase = deleteUserUseCase;
+        this.updateUserImgPathUseCase = updateUserImgPathUseCase;
         this.updatePasswordUseCase = updatePasswordUseCase;
         this.updateNameAndEmailUseCase = updateNameAndEmailUseCase;
     }
@@ -55,6 +58,13 @@ public class UserController {
     public ResponseEntity<UpdateNameAndEmailResponse> updateNameAndEmail(@AuthenticationPrincipal AuthUser authUser,
                                                                          @RequestBody UpdateNameAndEmailRequest request) {
         UpdateNameAndEmailResponse response = updateNameAndEmailUseCase.execute(authUser, request);
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/apt-img")
+    public ResponseEntity<UpdateUserImgPathResponse> updateUserImgPath(@AuthenticationPrincipal AuthUser authUser,
+                                                                       @RequestBody UpdateUserImgPathRequest request) {
+        UpdateUserImgPathResponse response = updateUserImgPathUseCase.execute(authUser.id(), request);
         return ResponseEntity.ok(response);
     }
 

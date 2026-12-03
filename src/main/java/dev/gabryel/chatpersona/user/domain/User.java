@@ -8,13 +8,21 @@ public class User {
     private String email;
     private String passwordHash;
     private UserRole role;
+    private String userImgPath;
 
-    public User(UUID id, String name, String email, String passwordHash, UserRole role) {
+    public User(UUID id, String name, String email, String passwordHash, UserRole role, String userImgPath) {
         this.id = id;
-        changeName(name);
-        changeEmail(email);
-        changePassword(passwordHash);
-        changeRole(role);
+        this.name = name;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.role = role;
+        this.userImgPath = userImgPath;
+    }
+
+    public void changeImgPath(String userImagePath) {
+        if (userImagePath == null || userImagePath.isBlank())
+            throw new IllegalArgumentException("Image cannot be empty");
+        this.userImgPath = userImagePath;
     }
 
     public void changeName(String newName) {
@@ -73,5 +81,9 @@ public class User {
 
     public UserRole getRole() {
         return role;
+    }
+
+    public String getUserImgPath() {
+        return userImgPath;
     }
 }

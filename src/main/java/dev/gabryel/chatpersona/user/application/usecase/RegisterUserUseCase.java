@@ -35,13 +35,14 @@ public class RegisterUserUseCase {
                 request.name(),
                 request.email(),
                 hashedPassword,
-                UserRole.USER
+                UserRole.USER,
+                request.userImgPath()
         );
 
         User userSaved = userRepository.save(user);
         return new RegisterUserResponse(
                 userSaved.getId(), userSaved.getName(), userSaved.getEmail(),
-                userSaved.getRole()
+                userSaved.getRole(), userSaved.getUserImgPath()
         );
     }
 }
