@@ -9,14 +9,20 @@ public class Character {
     private String tagline;
     private String description;
     private String greeting;
+    private String imageKey;
 
-    public Character(UUID id, UUID creatorId, String name, String tagline, String description, String greeting) {
+    public Character(UUID id, UUID creatorId, String name, String tagline, String description, String greeting, String imageKey) {
         this.id = id;
         this.creatorId = creatorId;
         changeName(name);
         changeTagline(tagline);
         changeDescription(description);
         changeGreeting(greeting);
+        changeImageKey(imageKey);
+    }
+
+    public void changeImageKey(String newImageKey) {
+        this.imageKey = newImageKey;
     }
 
     public void changeName(String newName) {
@@ -65,5 +71,9 @@ public class Character {
 
     public String getGreeting() {
         return greeting;
+    }
+
+    public String getImageKey() {
+        return imageKey;
     }
 }
