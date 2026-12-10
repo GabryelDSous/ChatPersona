@@ -39,6 +39,11 @@ target/
 .sts4-cache
 .mvn
 
+### IMAGES ###
+*.jpg
+*.png
+*.webp
+
 ### IntelliJ IDEA ###
 .idea
 *.iws
