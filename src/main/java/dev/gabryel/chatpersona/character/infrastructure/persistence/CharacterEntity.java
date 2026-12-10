@@ -28,16 +28,20 @@ public class CharacterEntity {
     @Column(name = "greeting", length = 4000, nullable = false)
     private String greeting;
 
+    @Column(name = "image_key")
+    private String imageKey;
+
     public CharacterEntity() {
     }
 
-    public CharacterEntity(UUID id, UUID creatorId, String name, String tagline, String description, String greeting) {
+    public CharacterEntity(UUID id, UUID creatorId, String name, String tagline, String description, String greeting, String imageKey) {
         this.id = id;
         this.creatorId = creatorId;
         this.name = name;
         this.tagline = tagline;
         this.description = description;
         this.greeting = greeting;
+        this.imageKey = imageKey;
     }
 
     public UUID getId() {
@@ -62,5 +66,9 @@ public class CharacterEntity {
 
     public String getGreeting() {
         return greeting;
+    }
+
+    public String getImageKey() {
+        return imageKey;
     }
 }
