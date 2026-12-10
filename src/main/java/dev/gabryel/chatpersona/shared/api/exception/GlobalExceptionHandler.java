@@ -1,6 +1,7 @@
 package dev.gabryel.chatpersona.shared.api.exception;
 
 import dev.gabryel.chatpersona.character.exception.CharacterNotFoundException;
+import dev.gabryel.chatpersona.character.exception.ImageTooLargeException;
 import dev.gabryel.chatpersona.character.exception.UserNotCharacterOwnerException;
 import dev.gabryel.chatpersona.conversation.application.exception.ConversationNotFoundException;
 import dev.gabryel.chatpersona.conversation.application.exception.MessageNotFoundException;
@@ -19,6 +20,19 @@ import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ImageTooLargeException.class)
+    public ResponseEntity<ErrorMessage> handleImageTooLargerException(ImageTooLargeException ex,
+                                                                      HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.PAYLOAD_TOO_LARGE.value(),
+                HttpStatus.PAYLOAD_TOO_LARGE.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(error);
+    }
 
     @ExceptionHandler(MessageNotFoundInConversationException.class)
     public ResponseEntity<ErrorMessage> handleMessageNotFoundInConversationException(MessageNotFoundInConversationException ex,
