@@ -13,7 +13,8 @@ public class CharacterMapper {
                 entity.getName(),
                 entity.getTagline(),
                 entity.getDescription(),
-                entity.getGreeting()
+                entity.getGreeting(),
+                entity.getImageKey()
         );
     }
 
@@ -24,7 +25,8 @@ public class CharacterMapper {
                 character.getName(),
                 character.getTagline(),
                 character.getDescription(),
-                character.getGreeting()
+                character.getGreeting(),
+                character.getImageKey()
         );
     }
 }
