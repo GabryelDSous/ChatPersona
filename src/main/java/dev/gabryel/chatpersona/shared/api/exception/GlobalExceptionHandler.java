@@ -1,8 +1,6 @@
 package dev.gabryel.chatpersona.shared.api.exception;
 
-import dev.gabryel.chatpersona.character.exception.CharacterNotFoundException;
-import dev.gabryel.chatpersona.character.exception.ImageTooLargeException;
-import dev.gabryel.chatpersona.character.exception.UserNotCharacterOwnerException;
+import dev.gabryel.chatpersona.character.exception.*;
 import dev.gabryel.chatpersona.conversation.application.exception.ConversationNotFoundException;
 import dev.gabryel.chatpersona.conversation.application.exception.MessageNotFoundException;
 import dev.gabryel.chatpersona.conversation.application.exception.MessageNotFoundInConversationException;
@@ -20,6 +18,32 @@ import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(InvalidImageException.class)
+    public ResponseEntity<ErrorMessage> handleInvalidImageException(InvalidImageException ex,
+                                                                            HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+
+    @ExceptionHandler(UnsupportedImageTypeException.class)
+    public ResponseEntity<ErrorMessage> handleUnsupportedImageTypeException(UnsupportedImageTypeException ex,
+                                                                      HttpServletRequest request) {
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                HttpStatus.UNSUPPORTED_MEDIA_TYPE.value(),
+                HttpStatus.UNSUPPORTED_MEDIA_TYPE.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).body(error);
+    }
 
     @ExceptionHandler(ImageTooLargeException.class)
     public ResponseEntity<ErrorMessage> handleImageTooLargerException(ImageTooLargeException ex,
